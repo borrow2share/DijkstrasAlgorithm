@@ -28,10 +28,11 @@ body {
 }
 
 .node {
-    fill: #444;
-    stroke: #888;
+    fill: #2c3e50;
+    stroke: #ecf0f1;
     stroke-width: 2;
-    transition: fill 0.3s, transform 0.3s;
+    filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.5));
+    transition: all 0.4s ease;
 }
 
 .node-label {
@@ -43,12 +44,25 @@ body {
 }
 
 .weight-label {
-    fill: #aaa;
-    font-size: 10px;
+    fill: #f39c12;
+    font-size: 11px;
+    font-weight: bold;
+    paint-order: stroke;
+    stroke: #1a1a1a;
+    stroke-width: 3px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 /* Animation States */
-.searching { fill: #f1c40f !important; stroke: white; }
+
+/* Make searching state pulse */
+.searching {
+    fill: #f1c40f !important;
+    stroke: white;
+    r: 22; /* Grow slightly when checking */
+}
+
 .visited { fill: #3498db !important; }
 .path { 
     stroke: #2ecc71 !important; 
